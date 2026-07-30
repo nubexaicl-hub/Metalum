@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Metalum | Importación y Distribución de Perfiles de Aluminio en Chile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#050d1a;
+  --dark:#0a1830;
+  --gray-900:#0e2038;
+  --gray-800:#14294a;
+  --gray-700:#24406a;
+  --gray-500:#7b96b8;
+  --gray-300:#c7d8ea;
+  --gray-100:#eef5fb;
+  --white:#ffffff;
+  --steel:#5aa9d6;
+  --steel-light:#8fcdee;
+  --orange:#4fc3f7;
+  --orange-dark:#29a0da;
+  --font-head:'Barlow Condensed',sans-serif;
+  --font-body:'Inter',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--font-body);
+  background:var(--black);
+  color:var(--gray-100);
+  line-height:1.55;
+  overflow-x:hidden;
+}
+img,svg{display:block;max-width:100%;}
+a{color:inherit;text-decoration:none;}
+ul{list-style:none;}
+button{font-family:inherit;cursor:pointer;border:none;}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px;}
+h1,h2,h3,h4{font-family:var(--font-head);font-weight:700;letter-spacing:.3px;line-height:1.05;text-transform:uppercase;}
+::selection{background:var(--orange);color:var(--black);}
+::-webkit-scrollbar{width:10px;}
+::-webkit-scrollbar-track{background:var(--black);}
+::-webkit-scrollbar-thumb{background:var(--gray-700);border-radius:6px;}
+::-webkit-scrollbar-thumb:hover{background:var(--steel);}
+
+/* ---------- DEMO BADGE ---------- */
+.demo-badge{
+  position:fixed;top:0;left:0;z-index:999;
+  background:var(--orange);color:var(--black);
+  font-family:var(--font-head);font-weight:800;font-size:12px;
+  letter-spacing:2px;padding:6px 14px 6px 40px;
+  box-shadow:0 2px 10px rgba(0,0,0,.4);
+}
+
+/* ---------- NAVBAR ---------- */
+.navbar{
+  position:fixed;top:0;left:0;width:100%;z-index:500;
+  padding:18px 0;transition:all .35s ease;
+  border-bottom:1px solid transparent;
+}
+.navbar.scrolled{
+  background:rgba(5,13,26,.92);
+  backdrop-filter:blur(10px);
+  padding:12px 0;
+  border-bottom:1px solid var(--gray-800);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:nowrap;}
+.logo{display:flex;flex-direction:column;line-height:1;flex-shrink:0;}
+.logo .l1{font-family:var(--font-head);font-weight:800;font-size:26px;letter-spacing:1px;color:var(--white);}
+.logo .l1 span{color:var(--orange);}
+.logo .l2{font-size:10px;letter-spacing:4px;color:var(--gray-300);margin-top:2px;}
+.nav-links{display:flex;gap:26px;flex-shrink:1;flex-wrap:nowrap;}
+.nav-links a{
+  font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;
+  color:var(--gray-300);position:relative;padding:6px 0;transition:color .25s;white-space:nowrap;
+}
+.nav-links a::after{
+  content:'';position:absolute;left:0;bottom:0;height:2px;width:0;
+  background:var(--orange);transition:width .3s ease;
+}
+.nav-links a:hover{color:var(--white);}
+.nav-links a:hover::after{width:100%;}
+.nav-right{display:flex;align-items:center;gap:16px;flex-shrink:0;}
+.cta-btn{
+  background:var(--orange);color:var(--black);font-weight:800;font-size:13px;
+  letter-spacing:1px;text-transform:uppercase;padding:12px 22px;border-radius:2px;
+  transition:all .25s ease;white-space:nowrap;flex-shrink:0;
+}
+.cta-btn:hover{background:var(--orange-dark);transform:translateY(-2px);box-shadow:0 8px 18px rgba(79,195,247,.25);}
+.burger{display:none;flex-direction:column;gap:5px;background:none;padding:6px;}
+.burger span{width:24px;height:2px;background:var(--white);display:block;}
+
+/* ---------- HERO ---------- */
+.hero{
+  position:relative;min-height:100vh;display:flex;align-items:center;
+  overflow:hidden;
+  background:
+    linear-gradient(115deg,rgba(5,13,26,.93) 10%,rgba(10,24,48,.8) 45%,rgba(20,45,80,.6) 100%),
+    url('https://images.unsplash.com/photo-1525119488448-d549af0dc221?auto=format&fit=crop&w=2000&q=70') center/cover no-repeat;
+}
+.hero-bg-shape{
+  position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 60% 50% at 80% 20%, rgba(79,195,247,.18), transparent 60%),
+    radial-gradient(ellipse 40% 40% at 10% 90%, rgba(143,205,238,.10), transparent 60%);
+}
+.hero-content{position:relative;z-index:2;padding-top:70px;}
+.hero .eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:12px;font-weight:700;letter-spacing:3px;color:var(--steel-light);
+  text-transform:uppercase;margin-bottom:22px;
+}
+.hero .eyebrow::before{content:'';width:34px;height:2px;background:var(--orange);}
+.hero h1{
+  font-size:clamp(36px,5.8vw,76px);color:var(--white);max-width:920px;margin-bottom:24px;
+}
+.hero h1 em{font-style:normal;color:var(--orange);}
+.hero p.lead{
+  font-size:clamp(16px,1.6vw,19px);color:var(--gray-300);max-width:600px;margin-bottom:40px;font-weight:400;
+}
+.hero-ctas{display:flex;gap:16px;flex-wrap:wrap;}
+.btn-outline{
+  border:1.5px solid var(--gray-500);color:var(--white);
+  padding:14px 30px;font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  transition:all .25s ease;border-radius:2px;
+}
+.btn-outline:hover{border-color:var(--white);background:rgba(255,255,255,.06);}
+.btn-solid{
+  background:var(--orange);color:var(--black);padding:15px 32px;font-size:13px;font-weight:800;
+  letter-spacing:1.5px;text-transform:uppercase;border-radius:2px;transition:all .25s ease;
+}
+.btn-solid:hover{background:var(--orange-dark);transform:translateY(-2px);box-shadow:0 10px 24px rgba(79,195,247,.28);}
+.hero-stats{
+  display:flex;gap:46px;margin-top:44px;padding-top:22px;border-top:1px solid var(--gray-800);
+  max-width:640px;flex-wrap:wrap;
+}
+.hero-stats .hs-num{font-family:var(--font-head);font-size:30px;font-weight:800;color:var(--white);}
+.hero-stats .hs-num span{color:var(--orange);}
+.hero-stats .hs-label{font-size:11px;letter-spacing:1.5px;color:var(--gray-500);text-transform:uppercase;margin-top:2px;}
+.scroll-cue{
+  position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:2;
+  display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--gray-500);font-size:10px;
+  letter-spacing:2px;text-transform:uppercase;
+}
+.scroll-cue .line{width:1px;height:36px;background:linear-gradient(var(--gray-500),transparent);animation:scrollpulse 1.8s infinite;}
+@keyframes scrollpulse{0%{opacity:.2;}50%{opacity:1;}100%{opacity:.2;}}
+
+/* ---------- IMPORT BANNER ---------- */
+.import-banner{
+  background:var(--gray-900);border-top:1px solid var(--gray-800);border-bottom:1px solid var(--gray-800);
+  padding:18px 0;
+}
+.import-banner .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
+.import-banner svg{width:34px;height:34px;stroke:var(--orange);flex-shrink:0;}
+.import-banner p{font-size:14.5px;color:var(--gray-300);}
+.import-banner p strong{color:var(--white);font-weight:700;}
+
+/* ---------- SECTION GENERICS ---------- */
+section{position:relative;padding:80px 0;}
+.section-head{max-width:640px;margin-bottom:38px;}
+.section-head .tag{
+  font-size:12px;font-weight:700;letter-spacing:3px;color:var(--orange);text-transform:uppercase;
+  display:flex;align-items:center;gap:10px;margin-bottom:16px;
+}
+.section-head .tag::before{content:'';width:24px;height:2px;background:var(--orange);}
+.section-head h2{font-size:clamp(30px,4vw,50px);color:var(--white);}
+.section-head p{color:var(--gray-300);margin-top:16px;font-size:16px;max-width:560px;}
+.section-alt{background:var(--gray-900);}
+
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .7s cubic-bezier(.16,.8,.3,1),transform .7s cubic-bezier(.16,.8,.3,1);}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-scale{opacity:0;transform:scale(.94);transition:opacity .7s ease,transform .7s ease;}
+.reveal-scale.visible{opacity:1;transform:scale(1);}
+.stagger > *{transition-delay:calc(var(--i,0) * 80ms);}
+
+/* ---------- PRODUCTOS (Qué Importamos) ---------- */
+.prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;}
+.prod-card{
+  background:var(--gray-800);border:1px solid var(--gray-700);border-radius:4px;overflow:hidden;
+  transition:transform .3s ease,border-color .3s ease;
+}
+.prod-card:hover{transform:translateY(-6px);border-color:var(--steel);}
+.prod-img{position:relative;height:150px;overflow:hidden;}
+.prod-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+.prod-card:hover .prod-img img{transform:scale(1.08);}
+.prod-img::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(5,13,26,.8));}
+.prod-num{position:absolute;top:10px;left:10px;font-family:var(--font-head);font-size:12px;font-weight:800;color:var(--white);background:rgba(5,13,26,.6);padding:3px 9px;border-radius:2px;z-index:2;}
+.img-tag{position:absolute;bottom:8px;left:10px;font-size:9px;letter-spacing:.4px;color:var(--gray-300);background:rgba(5,13,26,.55);padding:3px 7px;border-radius:2px;text-transform:uppercase;z-index:2;}
+.prod-body{padding:18px 18px 20px;}
+.prod-body h4{font-size:16px;color:var(--white);margin-bottom:8px;letter-spacing:.2px;line-height:1.2;text-transform:none;}
+.prod-body p{font-size:12px;color:var(--gray-300);margin-bottom:14px;line-height:1.5;}
+.prod-link{font-size:11px;font-weight:700;letter-spacing:1px;color:var(--steel-light);text-transform:uppercase;display:inline-flex;align-items:center;gap:6px;}
+.prod-link svg{width:12px;height:12px;transition:transform .25s;}
+.prod-card:hover .prod-link svg{transform:translateX(3px);}
+
+/* ---------- SERVICIOS ---------- */
+.serv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.serv-card{
+  background:var(--gray-800);border-radius:4px;padding:24px 24px;border-left:3px solid transparent;
+  transition:all .3s ease;
+}
+.serv-card:hover{border-left-color:var(--orange);background:var(--gray-700);transform:translateX(4px);}
+.serv-icon{width:42px;height:42px;stroke:var(--orange);margin-bottom:18px;}
+.serv-card h4{font-size:19px;color:var(--white);margin-bottom:10px;letter-spacing:.5px;}
+.serv-card p{font-size:13.5px;color:var(--gray-300);}
+
+/* ---------- SISTEMAS ---------- */
+.sist-row{
+  display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;
+  padding:56px 0;border-bottom:1px solid var(--gray-800);
+}
+.sist-row:last-child{border-bottom:none;}
+.sist-row:nth-child(even) .sist-img{order:2;}
+.sist-img{
+  aspect-ratio:4/3;border-radius:4px;position:relative;overflow:hidden;border:1px solid var(--gray-700);
+}
+.sist-img img{width:100%;height:100%;object-fit:cover;}
+.sist-img::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(200deg,rgba(20,45,80,.35), transparent 55%);
+}
+.sist-text .tag-mini{font-size:11px;color:var(--steel-light);letter-spacing:2px;font-weight:700;text-transform:uppercase;margin-bottom:8px;display:block;}
+.sist-text h3{font-size:25px;color:var(--white);margin-bottom:10px;}
+.sist-text p{color:var(--gray-300);font-size:14.5px;margin-bottom:16px;}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:1.5px;
+  color:var(--white);text-transform:uppercase;border-bottom:2px solid var(--orange);padding-bottom:6px;
+}
+
+/* Soluciones de Sistema — más compacto */
+#sistemas{padding:56px 0;}
+#sistemas .section-head{margin-bottom:28px;}
+#sistemas .sist-row{padding:20px 0;gap:40px;}
+#sistemas .sist-img{aspect-ratio:16/10;}
+
+/* ---------- POR QUE ELEGIRNOS ---------- */
+.why-section{
+  background:linear-gradient(180deg,var(--dark),var(--black));
+  border-top:1px solid var(--gray-800);border-bottom:1px solid var(--gray-800);
+}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--gray-800);border:1px solid var(--gray-800);}
+.why-stat{background:var(--black);padding:32px 24px;text-align:center;}
+.why-stat .num{font-family:var(--font-head);font-size:52px;font-weight:800;color:var(--white);display:flex;justify-content:center;align-items:baseline;gap:4px;}
+.why-stat .num .accent{color:var(--orange);}
+.why-stat .lbl{font-size:12.5px;color:var(--gray-300);letter-spacing:1px;margin-top:10px;text-transform:uppercase;line-height:1.4;}
+
+/* ---------- BLOG ---------- */
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+.blog-card{background:var(--gray-800);border-radius:4px;overflow:hidden;transition:transform .3s ease;}
+.blog-card:hover{transform:translateY(-6px);}
+.blog-thumb{height:180px;position:relative;overflow:hidden;}
+.blog-thumb img{width:100%;height:100%;object-fit:cover;}
+.blog-thumb::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,13,26,.75),transparent 60%);}
+.blog-cat{position:absolute;bottom:12px;left:16px;font-size:10.5px;font-weight:700;letter-spacing:1.5px;color:var(--orange);text-transform:uppercase;z-index:2;}
+.blog-body{padding:26px 24px;}
+.blog-date{font-size:11.5px;color:var(--gray-500);letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;}
+.blog-body h4{font-size:18px;color:var(--white);text-transform:none;font-weight:700;margin-bottom:12px;line-height:1.35;}
+.blog-read{font-size:12.5px;font-weight:700;color:var(--steel-light);letter-spacing:1px;text-transform:uppercase;}
+
+/* ---------- CONTACTO ---------- */
+.contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;}
+.contact-form{background:var(--gray-800);padding:30px;border-radius:4px;border:1px solid var(--gray-700);}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+.form-group{display:flex;flex-direction:column;gap:8px;margin-bottom:16px;}
+.form-group label{font-size:12px;letter-spacing:1px;color:var(--gray-300);text-transform:uppercase;font-weight:600;}
+.form-group input,.form-group select,.form-group textarea{
+  background:var(--gray-900);border:1px solid var(--gray-700);color:var(--white);
+  padding:13px 14px;font-size:14px;border-radius:2px;font-family:inherit;
+}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--steel);}
+.form-group textarea{resize:vertical;min-height:100px;}
+.form-submit{
+  width:100%;background:var(--orange);color:var(--black);padding:16px;font-weight:800;
+  letter-spacing:1.5px;text-transform:uppercase;font-size:14px;border-radius:2px;transition:all .25s;margin-top:6px;
+}
+.form-submit:hover{background:var(--orange-dark);}
+.contact-info{display:flex;flex-direction:column;gap:26px;}
+.info-block{display:flex;gap:16px;}
+.info-icon{width:22px;height:22px;stroke:var(--orange);flex-shrink:0;margin-top:3px;}
+.info-block h5{font-size:13px;letter-spacing:1.5px;color:var(--gray-500);text-transform:uppercase;margin-bottom:6px;}
+.info-block p{font-size:15px;color:var(--white);font-weight:500;}
+.map-box{
+  height:200px;border-radius:4px;margin-top:6px;position:relative;overflow:hidden;
+  background:
+    linear-gradient(rgba(5,13,26,.55),rgba(5,13,26,.55)),
+    repeating-linear-gradient(0deg,#14294a 0,#14294a 1px,transparent 1px,transparent 34px),
+    repeating-linear-gradient(90deg,#14294a 0,#14294a 1px,transparent 1px,transparent 34px),
+    var(--gray-900);
+  border:1px solid var(--gray-700);
+  display:flex;align-items:center;justify-content:center;
+}
+.map-box .pin{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--gray-300);font-size:11.5px;letter-spacing:1px;text-transform:uppercase;}
+.map-box svg{width:30px;height:30px;stroke:var(--orange);}
+
+/* ---------- WHATSAPP FLOAT ---------- */
+.wa-float{
+  position:fixed;bottom:26px;right:26px;z-index:400;
+  width:58px;height:58px;border-radius:50%;background:#25D366;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 8px 22px rgba(37,211,102,.4);
+  animation:wapulse 2.4s infinite;
+}
+.wa-float svg{width:28px;height:28px;fill:#fff;}
+@keyframes wapulse{
+  0%{box-shadow:0 0 0 0 rgba(37,211,102,.55);}
+  70%{box-shadow:0 0 0 16px rgba(37,211,102,0);}
+  100%{box-shadow:0 0 0 0 rgba(37,211,102,0);}
+}
+
+/* ---------- FOOTER ---------- */
+footer{background:var(--dark);border-top:1px solid var(--gray-800);padding:52px 0 22px;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px;margin-bottom:36px;}
+.footer-brand .l1{font-family:var(--font-head);font-weight:800;font-size:26px;color:var(--white);}
+.footer-brand .l1 span{color:var(--orange);}
+.footer-brand p{color:var(--gray-500);font-size:13.5px;margin-top:16px;max-width:280px;}
+.footer-col h5{font-size:13px;letter-spacing:1.5px;color:var(--white);text-transform:uppercase;margin-bottom:20px;}
+.footer-col ul{display:flex;flex-direction:column;gap:12px;}
+.footer-col a{font-size:13.5px;color:var(--gray-500);transition:color .2s;}
+.footer-col a:hover{color:var(--orange);}
+.footer-bottom{
+  border-top:1px solid var(--gray-800);padding-top:24px;display:flex;justify-content:space-between;
+  align-items:center;flex-wrap:wrap;gap:14px;color:var(--gray-500);font-size:12.5px;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:1240px){
+  .nav-links{gap:18px;}
+  .nav-right{gap:12px;}
+}
+@media (max-width:1040px){
+  .nav-links{gap:12px;}
+  .nav-links a{font-size:12px;}
+  .cta-btn{padding:11px 16px;font-size:12px;}
+}
+@media (max-width:980px){
+  .nav-links{display:none;}
+  .burger{display:flex;}
+  .prod-grid{grid-template-columns:repeat(2,1fr);}
+  .serv-grid{grid-template-columns:repeat(2,1fr);}
+  .sist-row{grid-template-columns:1fr;gap:30px;}
+  .sist-row:nth-child(even) .sist-img{order:0;}
+  .why-grid{grid-template-columns:repeat(2,1fr);}
+  .blog-grid{grid-template-columns:1fr;}
+  .contact-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:600px){
+  section{padding:56px 0;}
+  .prod-grid{grid-template-columns:1fr 1fr;}
+  .serv-grid{grid-template-columns:1fr;}
+  .why-grid{grid-template-columns:1fr 1fr;}
+  .form-row{grid-template-columns:1fr;}
+  .hero-stats{gap:28px;}
+  .footer-grid{grid-template-columns:1fr;}
+  .footer-bottom{flex-direction:column;align-items:flex-start;}
+}
+@media (prefers-reduced-motion:reduce){
+  .reveal,.reveal-scale{transition:none;opacity:1;transform:none;}
+  .scroll-cue .line,.wa-float{animation:none;}
+}
+</style>
+</head>
+<body>
+
+<div class="demo-badge">BORRADOR · NO PUBLICAR</div>
+
+<!-- NAVBAR -->
+<header class="navbar" id="navbar">
+  <div class="wrap nav-inner">
+    <a href="#inicio" class="logo">
+      <span class="l1">META<span>LUM</span></span>
+      <span class="l2">CHILE</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#inicio">Inicio</a>
+      <a href="#productos">Perfiles de Aluminio</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#sistemas">Sistemas</a>
+      <a href="#porque">Nosotros</a>
+      <a href="#contacto">Soporte</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <div class="nav-right">
+      <a href="#contacto" class="cta-btn">Cotizar Ahora</a>
+      <button class="burger" id="burgerBtn"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-bg-shape" id="heroParallax"></div>
+  <div class="wrap hero-content">
+    <span class="eyebrow">Importación · Distribución · Chile</span>
+    <h1 class="reveal visible">Perfiles de Aluminio de <em>Importación Directa</em><br>para Construcción e Industria</h1>
+    <p class="lead">Importamos y distribuimos perfiles de línea chilena y peruana, perfiles universales e industriales, herrajes para ventanas, planchas y paneles de aluminio compuesto — con importación directa desde fábricas desarrolladas por Indalum en China.</p>
+    <div class="hero-ctas">
+      <a href="#productos" class="btn-outline">Ver Catálogo</a>
+      <a href="#contacto" class="btn-solid">Solicitar Cotización</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hs-num">8<span>+</span></div>
+        <div class="hs-label">Años de experiencia</div>
+      </div>
+      <div>
+        <div class="hs-num">18.000<span>+</span></div>
+        <div class="hs-label">Toneladas movidas</div>
+      </div>
+      <div>
+        <div class="hs-num">450<span>+</span></div>
+        <div class="hs-label">Operaciones realizadas</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>Scroll</span><div class="line"></div></div>
+</section>
+
+<!-- IMPORT BANNER -->
+<div class="import-banner">
+  <div class="wrap">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h18M3 12a9 9 0 0 1 9-9c2.5 0 4.5 4 4.5 9s-2 9-4.5 9a9 9 0 0 1-9-9z"/></svg>
+    <p><strong>Importación directa</strong> desde fábricas desarrolladas por Indalum en China — sin intermediarios, mejor precio y control de calidad en origen.</p>
+  </div>
+</div>
+
+<!-- PRODUCTOS -->
+<section id="productos">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="tag">Catálogo de Productos</span>
+      <h2>Qué Importamos y Distribuimos</h2>
+      <p>Ocho líneas y categorías de producto, disponibles para stock y para pedidos a medida.</p>
+    </div>
+    <div class="prod-grid stagger">
+      <div class="prod-card reveal" style="--i:0">
+        <div class="prod-img">
+          <span class="prod-num">01</span>
+          <img src="https://images.unsplash.com/photo-1550814669-8d924a4ec743?auto=format&fit=crop&w=800&q=70" alt="Perfiles de aluminio línea chilena">
+          <span class="img-tag">Imagen referencial</span>
+        </div>
+        <div class="prod-body">
+          <h4>Línea Chilena</h4>
+          <p>Perfiles con especificación técnica ajustada al mercado chileno.</p>
+          <a href="#contacto" class="prod-link">Cotizar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+      <div class="prod-card reveal" style="--i:1">
+        <div class="prod-img">
+          <span class="prod-num">02</span>
+          <img src="https://images.unsplash.com/photo-1709244596182-a7c6542be59c?auto=format&fit=crop&w=800&q=70" alt="Perfiles de aluminio línea peruana">
+          <span class="img-tag">Imagen referencial</span>
+        </div>
+        <div class="prod-body">
+          <h4>Línea Peruana</h4>
+          <p>Perfiles bajo especificación del mercado peruano.</p>
+          <a href="#contacto" class="prod-link">Cotizar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+      <div class="prod-card reveal" style="--i:2">
+        <div class="prod-img">
+          <span class="prod-num">03</span>
+          <img src="https://images.unsplash.com/photo-1735406818135-72fc35b98960?auto=format&fit=crop&w=800&q=70" alt="Perfiles de aluminio universales">
+          <span class="img-tag">Imagen referencial</span>
+        </div>
+        <div class="prod-body">
+          <h4>Perfiles Universales</h4>
+          <p>Ángulos, barras, tubos y canales para uso general.</p>
+          <a href="#contacto" class="prod-link">Cotizar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+      <div class="prod-card reveal" style="--i:3">
+        <div class="prod-img">
+          <span class="prod-num">04</span>
+          <img src="https://images.unsplash.com/photo-1717386255767-52643970d483?auto=format&fit=crop&w=800&q=70" alt="Perfiles de aluminio industriales">
+          <span class="img-tag">Imagen referencial</span>
+        </div>
+        <div class="prod-body">
+          <h4>Perfiles Industriales</h4>
+          <p>Disipadores, riel T-slot, encofrados y perfiles técnicos.</p>
+          <a href="#contacto" class="prod-link">Cotizar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+      <div class="prod-card reveal" style="--i:4">
+        <div class="prod-img">
+          <span class="prod-num">05</span>
+          <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=800&q=70" alt="Estructura de montaje fotovoltaico">
+          <span class="img-tag">Imagen referencial</span>
+        </div>
+        <div class="prod-body">
+          <h4>Estructura de Montaje Fotovoltaico</h4>
+          <p>Perfiles y estructuras de soporte para paneles solares.</p>
+          <a href="#contacto" class="prod-link">Cotizar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+      <div class="prod-card reveal" style="--i:5">
+        <div class="prod-img">
+          <span class="prod-num">06</span>
+          <img src="https://images.unsplash.com/photo-1469981283837-561b3779462f?auto=format&fit=crop&w=800&q=70" alt="Herrajes para ventanas de aluminio">
+          <span class="img-tag">Imagen referencial</span>
+        </div>
+        <div class="prod-body">
+          <h4>Herrajes para Ventanas</h4>
+          <p>Bisagras, cremonas, rodamientos y accesorios de aluminio.</p>
+          <a href="#contacto" class="prod-link">Cotizar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+      <div class="prod-card reveal" style="--i:6">
+        <div class="prod-img">
+          <span class="prod-num">07</span>
+          <img src="https://images.unsplash.com/photo-1739105329094-70e964758e05?auto=format&fit=crop&w=800&q=70" alt="Planchas de aluminio">
+          <span class="img-tag">Imagen referencial</span>
+        </div>
+        <div class="prod-body">
+          <h4>Planchas de Aluminio</h4>
+          <p>Planchas lisas en distintos espesores y aleaciones.</p>
+          <a href="#contacto" class="prod-link">Cotizar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+      <div class="prod-card reveal" style="--i:7">
+        <div class="prod-img">
+          <span class="prod-num">08</span>
+          <img src="https://images.unsplash.com/photo-1462396240927-52058a6a84ec?auto=format&fit=crop&w=800&q=70" alt="Panel de aluminio compuesto">
+          <span class="img-tag">Imagen referencial</span>
+        </div>
+        <div class="prod-body">
+          <h4>Panel de Aluminio Compuesto</h4>
+          <p>Paneles ACP para fachadas ventiladas y revestimientos.</p>
+          <a href="#contacto" class="prod-link">Cotizar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section class="section-alt" id="servicios">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="tag">Valor Agregado</span>
+      <h2>Servicios</h2>
+      <p>Además de importar, ofrecemos terminaciones y mecanizado para dejar el perfil listo para instalar.</p>
+    </div>
+    <div class="serv-grid stagger">
+      <div class="serv-card reveal" style="--i:0">
+        <svg class="serv-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4.5L6 21l1.5-7.5L2 9h7z"/></svg>
+        <h4>Anodizado</h4>
+        <p>Protección superficial en distintos tonos y espesores.</p>
+      </div>
+      <div class="serv-card reveal" style="--i:1">
+        <svg class="serv-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20l6-14 4 8 3-5 3 11H4z"/></svg>
+        <h4>Pintura Electrostática</h4>
+        <p>Amplia carta de colores RAL con alta resistencia.</p>
+      </div>
+      <div class="serv-card reveal" style="--i:2">
+        <svg class="serv-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        <h4>Recubrimiento PVDF</h4>
+        <p>Máxima durabilidad para fachadas expuestas.</p>
+      </div>
+      <div class="serv-card reveal" style="--i:3">
+        <svg class="serv-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        <h4>Acabado Símil Madera</h4>
+        <p>Estética natural con la resistencia del aluminio.</p>
+      </div>
+      <div class="serv-card reveal" style="--i:4">
+        <svg class="serv-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4l16 16M4 20L20 4"/></svg>
+        <h4>Fabricación CNC</h4>
+        <p>Mecanizado de precisión para piezas complejas.</p>
+      </div>
+      <div class="serv-card reveal" style="--i:5">
+        <svg class="serv-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3v18M18 3v18M3 8h6M15 16h6"/></svg>
+        <h4>Corte y Doblado</h4>
+        <p>Corte a medida y curvado según proyecto.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SISTEMAS -->
+<section id="sistemas">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="tag">Soluciones Integrales</span>
+      <h2>Soluciones de Sistema</h2>
+      <p>Sistemas completos, no solo perfiles — con soporte técnico para tu proyecto.</p>
+    </div>
+
+    <div class="sist-row">
+      <div class="sist-img reveal-scale">
+        <img src="https://images.unsplash.com/photo-1490351267196-b7a67e26e41b?auto=format&fit=crop&w=900&q=70" alt="Sistema de ventanas con rotura de puente térmico">
+        <span class="img-tag">Imagen referencial</span>
+      </div>
+      <div class="sist-text reveal">
+        <span class="tag-mini">Ventanería</span>
+        <h3>Sistema de Ventanas con Rotura de Puente Térmico</h3>
+        <p>Eficiencia energética y aislación acústica para proyectos residenciales y comerciales.</p>
+        <a href="#contacto" class="btn-ghost">Ver Más</a>
+      </div>
+    </div>
+
+    <div class="sist-row">
+      <div class="sist-img reveal-scale">
+        <img src="https://images.unsplash.com/photo-1486175060817-5663aacc6655?auto=format&fit=crop&w=900&q=70" alt="Muro cortina unitizado">
+        <span class="img-tag">Imagen referencial</span>
+      </div>
+      <div class="sist-text reveal">
+        <span class="tag-mini">Fachadas</span>
+        <h3>Muro Cortina Unitizado</h3>
+        <p>Sistema modular para fachadas de gran altura, optimizado para montaje en obra.</p>
+        <a href="#contacto" class="btn-ghost">Ver Más</a>
+      </div>
+    </div>
+
+    <div class="sist-row">
+      <div class="sist-img reveal-scale">
+        <img src="https://images.unsplash.com/photo-1621831337128-35676ca30868?auto=format&fit=crop&w=900&q=70" alt="Sistema de louvre">
+        <span class="img-tag">Imagen referencial</span>
+      </div>
+      <div class="sist-text reveal">
+        <span class="tag-mini">Control Solar</span>
+        <h3>Sistema de Louvre</h3>
+        <p>Lamas orientables para control de luz, ventilación y estética de fachada.</p>
+        <a href="#contacto" class="btn-ghost">Ver Más</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- POR QUE ELEGIRNOS -->
+<section class="why-section" id="porque">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="tag">Nosotros</span>
+      <h2 style="color:var(--white)">Por Qué Elegirnos</h2>
+    </div>
+  </div>
+  <div class="why-grid">
+    <div class="why-stat reveal">
+      <div class="num"><span class="counter" data-target="8">0</span><span class="accent">+</span></div>
+      <div class="lbl">Años de Experiencia</div>
+    </div>
+    <div class="why-stat reveal">
+      <div class="num"><span class="counter" data-target="450">0</span><span class="accent">+</span></div>
+      <div class="lbl">Operaciones Realizadas</div>
+    </div>
+    <div class="why-stat reveal">
+      <div class="num"><span class="counter" data-target="18000">0</span><span class="accent">+</span></div>
+      <div class="lbl">Toneladas Movidas</div>
+    </div>
+    <div class="why-stat reveal">
+      <div class="num" style="font-size:24px;">Importación<br><span class="accent">Directa (China)</span></div>
+      <div class="lbl">Fábricas desarrolladas por Indalum</div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="tag">Recursos</span>
+      <h2>Noticias y Artículos Técnicos</h2>
+      <p>Contenido de referencia — títulos de ejemplo, a reemplazar por artículos reales.</p>
+    </div>
+    <div class="blog-grid stagger">
+      <div class="blog-card reveal" style="--i:0">
+        <div class="blog-thumb">
+          <img src="https://images.unsplash.com/photo-1709244596176-0e14b3b8a517?auto=format&fit=crop&w=700&q=70" alt="Perfiles de aluminio apilados">
+          <span class="blog-cat">Productos</span>
+        </div>
+        <div class="blog-body">
+          <div class="blog-date">[Fecha]</div>
+          <h4>Línea chilena vs. línea peruana: cómo elegir el perfil correcto</h4>
+          <span class="blog-read">Leer más →</span>
+        </div>
+      </div>
+      <div class="blog-card reveal" style="--i:1">
+        <div class="blog-thumb">
+          <img src="https://images.unsplash.com/photo-1694327671725-e2a81cda3436?auto=format&fit=crop&w=700&q=70" alt="Paneles solares en techo">
+          <span class="blog-cat">Fotovoltaica</span>
+        </div>
+        <div class="blog-body">
+          <div class="blog-date">[Fecha]</div>
+          <h4>Estructuras de montaje fotovoltaico: qué considerar antes de comprar</h4>
+          <span class="blog-read">Leer más →</span>
+        </div>
+      </div>
+      <div class="blog-card reveal" style="--i:2">
+        <div class="blog-thumb">
+          <img src="https://images.unsplash.com/photo-1481026469463-66327c86e544?auto=format&fit=crop&w=700&q=70" alt="Edificio con fachada de vidrio">
+          <span class="blog-cat">Fachadas</span>
+        </div>
+        <div class="blog-body">
+          <div class="blog-date">[Fecha]</div>
+          <h4>Panel de aluminio compuesto (ACP): usos en fachadas ventiladas</h4>
+          <span class="blog-read">Leer más →</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="section-alt" id="contacto">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="tag">Cotización</span>
+      <h2>Hablemos de tu Proyecto</h2>
+      <p>Completa el formulario y nuestro equipo técnico te contactará con una cotización.</p>
+    </div>
+    <div class="contact-grid">
+      <form class="contact-form reveal" id="quoteForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nombre</label>
+            <input type="text" required>
+          </div>
+          <div class="form-group">
+            <label>Empresa</label>
+            <input type="text" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Tipo de Perfil</label>
+            <select required>
+              <option value="">Selecciona una opción</option>
+              <option>Línea Chilena</option>
+              <option>Línea Peruana</option>
+              <option>Perfiles Universales</option>
+              <option>Perfiles Industriales</option>
+              <option>Estructura de Montaje Fotovoltaico</option>
+              <option>Herrajes para Ventanas</option>
+              <option>Planchas de Aluminio</option>
+              <option>Panel de Aluminio Compuesto</option>
+              <option>Otro</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Cantidad</label>
+            <input type="text" placeholder="Ej: 500 kg / 200 unidades">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Mensaje</label>
+          <textarea placeholder="Cuéntanos sobre tu proyecto"></textarea>
+        </div>
+        <button type="submit" class="form-submit">Enviar Solicitud</button>
+      </form>
+      <div class="contact-info">
+        <div class="info-block reveal">
+          <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-7.5 8-13a8 8 0 1 0-16 0c0 5.5 8 13 8 13z"/><circle cx="12" cy="9" r="3"/></svg>
+          <div>
+            <h5>Bodega</h5>
+            <p>Gastón Hamel 145, Chile</p>
+          </div>
+        </div>
+        <div class="info-block reveal">
+          <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 3h5l2 6-3 2a12 12 0 0 0 6 6l2-3 6 2v5a2 2 0 0 1-2 2A17 17 0 0 1 2 5a2 2 0 0 1 2-2z"/></svg>
+          <div>
+            <h5>Teléfono</h5>
+            <p>+56 9 9824 6080</p>
+          </div>
+        </div>
+        <div class="info-block reveal">
+          <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4z"/><path d="M4 4l8 8 8-8"/></svg>
+          <div>
+            <h5>Email</h5>
+            <p>Metalum@contacto.com</p>
+          </div>
+        </div>
+        <div class="map-box reveal">
+          <div class="pin">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-7.5 8-13a8 8 0 1 0-16 0c0 5.5 8 13 8 13z"/><circle cx="12" cy="9" r="3"/></svg>
+            Mapa de bodega — [pendiente: confirmar comuna/ciudad]
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHATSAPP FLOTANTE -->
+<a href="https://wa.me/56998246080" target="_blank" rel="noopener" class="wa-float" aria-label="WhatsApp">
+  <svg viewBox="0 0 32 32"><path d="M16 2C8.3 2 2 8.3 2 16c0 2.8.8 5.4 2.2 7.6L2 30l6.6-2.1C10.7 29.1 13.3 30 16 30c7.7 0 14-6.3 14-14S23.7 2 16 2zm0 25.5c-2.4 0-4.7-.7-6.6-1.9l-.5-.3-4.3 1.4 1.4-4.2-.3-.5C4.4 20.1 3.6 18.1 3.6 16 3.6 9.2 9.2 3.6 16 3.6S28.4 9.2 28.4 16 22.8 27.5 16 27.5zm7-9.5c-.4-.2-2.3-1.1-2.6-1.3-.4-.1-.6-.2-.9.2s-1 1.3-1.2 1.5-.4.3-.8.1c-.4-.2-1.6-.6-3.1-1.9-1.1-1-1.9-2.2-2.2-2.6-.2-.4 0-.6.2-.8.2-.2.4-.4.6-.7.2-.2.3-.4.4-.6.1-.3 0-.5 0-.7-.1-.2-.9-2.2-1.3-3-.3-.8-.7-.7-.9-.7h-.8c-.3 0-.7.1-1 .5-.4.4-1.4 1.3-1.4 3.3s1.4 3.8 1.6 4.1c.2.3 2.8 4.3 6.8 6 .9.4 1.7.6 2.3.8.9.3 1.8.2 2.4.2.7-.1 2.3-.9 2.6-1.9.3-.9.3-1.7.2-1.9-.1-.2-.3-.3-.7-.5z"/></svg>
+</a>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="l1">META<span>LUM</span></div>
+        <p>Importación y distribución de perfiles de aluminio para construcción e industria en Chile, con importación directa desde fábricas desarrolladas por Indalum en China.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Productos</h5>
+        <ul>
+          <li><a href="#productos">Línea Chilena</a></li>
+          <li><a href="#productos">Línea Peruana</a></li>
+          <li><a href="#productos">Perfiles Industriales</a></li>
+          <li><a href="#productos">Panel de Aluminio Compuesto</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Servicios</h5>
+        <ul>
+          <li><a href="#servicios">Anodizado</a></li>
+          <li><a href="#servicios">Pintura Electrostática</a></li>
+          <li><a href="#servicios">Fabricación CNC</a></li>
+          <li><a href="#sistemas">Sistemas de Ventana</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contacto</h5>
+        <ul>
+          <li>Metalum@contacto.com</li>
+          <li>+56 9 9824 6080</li>
+          <li>Gastón Hamel 145, Chile</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Metalum.</span>
+      <span>Todos los derechos reservados.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Navbar scroll state
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 40);
+}, { passive:true });
+
+// Mobile menu (simple toggle of nav-links display via inline class)
+const burger = document.getElementById('burgerBtn');
+const navLinks = document.querySelector('.nav-links');
+burger.addEventListener('click', () => {
+  const isOpen = navLinks.style.display === 'flex';
+  navLinks.style.cssText = isOpen ? '' : 'display:flex;position:fixed;top:64px;left:0;width:100%;background:#050d1a;flex-direction:column;padding:24px;gap:20px;border-bottom:1px solid #14294a;';
+});
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { navLinks.style.display=''; }));
+
+// Reveal on scroll
+const revealEls = document.querySelectorAll('.reveal, .reveal-scale');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      io.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+revealEls.forEach(el => io.observe(el));
+
+// Counters
+const counters = document.querySelectorAll('.counter');
+const counterIO = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const el = entry.target;
+      const target = parseInt(el.dataset.target, 10) || 0;
+      if (target === 0) { counterIO.unobserve(el); return; }
+      const duration = 1400;
+      const startTime = performance.now();
+      function tick(now) {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.floor(eased * target).toLocaleString('es-CL');
+        if (progress < 1) requestAnimationFrame(tick);
+        else el.textContent = target.toLocaleString('es-CL');
+      }
+      requestAnimationFrame(tick);
+      counterIO.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+counters.forEach(c => counterIO.observe(c));
+
+// Hero parallax
+const heroParallax = document.getElementById('heroParallax');
+const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!prefersReduced) {
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(() => {
+        const y = window.scrollY;
+        heroParallax.style.transform = `translateY(${y * 0.25}px)`;
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, { passive:true });
+}
+
+// Smooth scroll for nav links
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', (e) => {
+    const target = document.querySelector(link.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      window.scrollTo({ top: target.offsetTop - 70, behavior: 'smooth' });
+    }
+  });
+});
+
+// Form (demo only, no backend)
+document.getElementById('quoteForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  alert('Formulario de demostración — aún no conectado a un backend real.');
+});
+</script>
+</body>
+</html>
